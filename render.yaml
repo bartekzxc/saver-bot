@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: saver-bot
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false   # wpisujesz w panelu Render, nie trafia do repozytorium
+      - key: ALLOWED_USERS
+        sync: false
+      - key: COOKIES_FILE
+        value: /etc/secrets/cookies.txt   # opcjonalny "Secret File" w panelu Render
